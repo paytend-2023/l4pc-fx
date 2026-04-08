@@ -1,0 +1,68 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3307/l4pc_fx?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: genesis
+    password: genesis
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
+            scope:
+              - openid
+              - profile
+              - email
+
+server:
+  port: 8081
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  metrics:
+    tags:
+      application: l4pc-fx
+
+app:
+  security:
+    google-sso:
+      enabled: false
+      allowed-domain: ${GOOGLE_SSO_ALLOWED_DOMAIN:paytend.com}
+      portal-base-uri: ${GOOGLE_SSO_PORTAL_BASE_URI:}
+      default-success-path: ${GOOGLE_SSO_DEFAULT_SUCCESS_PATH:/fx/policies}
+  fx:
+    providers:
+      ecb:
+        base-url: https://data-api.ecb.europa.eu
+        enabled: true
+      coinmarketcap:
+        base-url: https://pro-api.coinmarketcap.com
+        api-key: ${CMC_API_KEY:}
+        enabled: ${CMC_ENABLED:false}
+      xc:
+        base-url: ${XC_BASE_URL:}
+        api-key: ${XC_API_KEY:}
+        enabled: ${XC_ENABLED:false}
+      boc:
+        base-url: ${BOC_BASE_URL:}
+        api-key: ${BOC_API_KEY:}
+        enabled: ${BOC_ENABLED:false}

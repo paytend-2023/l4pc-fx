@@ -1,0 +1,56 @@
+{
+  "product_line": "BANK",
+  "name": "BANK-FX_CONVERT-standard",
+  "scenario": "FX_CONVERT",
+  "pair_scope": "*",
+  "tiering_basis": "AMOUNT_IN_BASE",
+  "guardrail_reference_provider": "ECB",
+  "guardrail_max_deviation_bps": 100,
+  "guardrail_action": "BLOCK",
+  "change_reason": "Initial v2 rollout",
+  "change_request_id": "OPS-1001",
+  "default_rounding_scale": 6,
+  "default_rounding_mode": "HALF_UP",
+  "rateSources": [
+    {
+      "provider": "ECB",
+      "weight": 1.0,
+      "max_age_ms": 30000,
+      "priority": 1
+    },
+    {
+      "provider": "BOC",
+      "weight": 0.6,
+      "max_age_ms": 10000,
+      "priority": 2
+    }
+  ],
+  "tiers": [
+    {
+      "tierOrder": 1,
+      "min_amount_in_base": 0,
+      "max_amount_in_base": 10000,
+      "buy_markup_bps": 30,
+      "sell_markup_bps": 30,
+      "slippage_bps": 5,
+      "enabled": true
+    },
+    {
+      "tierOrder": 2,
+      "min_amount_in_base": 10000,
+      "max_amount_in_base": 100000,
+      "buy_markup_bps": 18,
+      "sell_markup_bps": 20,
+      "slippage_bps": 3,
+      "enabled": true
+    },
+    {
+      "tierOrder": 3,
+      "min_amount_in_base": 100000,
+      "buy_markup_bps": 12,
+      "sell_markup_bps": 15,
+      "slippage_bps": 2,
+      "enabled": true
+    }
+  ]
+}

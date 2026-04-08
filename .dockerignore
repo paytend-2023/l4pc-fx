@@ -1,0 +1,12 @@
+target/
+.claude/
+.git/
+.idea/
+*.iml
+*.log
+docs/
+cli/
+README.md
+CLAUDE.md
+AGENTS.md
+docker-compose.yml

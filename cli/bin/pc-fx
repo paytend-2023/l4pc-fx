@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# pc-fx — CLI wrapper for the FX Rate Service
+# Usage: pc-fx [options] <command> <subcommand> [args]
+#
+# Build first: cd FX/cli && mvn package -DskipTests
+# Then either add this dir to PATH, or invoke directly.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CLI_JAR="${SCRIPT_DIR}/../target/paytend-pc-fx-cli-0.0.1-SNAPSHOT.jar"
+
+if [ ! -f "$CLI_JAR" ]; then
+    echo "ERROR: CLI JAR not found at $CLI_JAR"
+    echo "Build it first:  cd FX/cli && mvn package -DskipTests"
+    exit 1
+fi
+
+exec java -jar "$CLI_JAR" "$@"
